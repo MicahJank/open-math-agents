@@ -2,13 +2,15 @@
 
 Micah Jank, with Codex · 28 November 2026
 
-For the two height bands of width $9/32$ separated by $7/16$ of a turn, any admissible pair of planar footprints has combined area at most **$3/5$**. This gives a volume ceiling of **$27/160=0.16875$**. The leading-constant target from the signed planar polygon is $0.167694339958\ldots$. Whether any footprint pair can strictly exceed the target under this ceiling remains open.
+**Follow-up.** The [complete three-grid exclusion](ThreeGridCeiling.md) shows that the identity and horizontal doubling maps give volume at most $13/80=0.1625$, throughout an open range of band separations. The single-grid calculations below also apply when the horizontal map kills every third-turn.
+
+For the two height bands of width $9/32$ separated by $7/16$ of a turn, any admissible pair of planar footprints has combined area at most **$3/5$**. This gives a volume ceiling of **$27/160=0.16875$**. The leading-constant target from the signed planar polygon is $0.167694339958\ldots$. The single-grid bound alone leaves the numerical target within reach.
 
 Two copies of the known polygon, independently translated, changed by invertible integer linear maps and trimmed by arbitrary measurable deletions, have volume **below 0.162610**. If the copies differ by a horizontal half-turn in the first coordinate and each is trimmed independently, the ceiling improves to **0.134418**. This last family cannot reach the existing coupled three-dimensional example at $0.152730029025\ldots$.
 
 The finite ceiling is sharp with 25 horizontal sample points even when **every real height** in both open bands is tested. A piecewise-linear potential on 15 of those points gives the sharpness certificate. The asymptotic formula for $r_3(N)$ remains open.
 
-Any two distinct translated fifth grids can simultaneously attain 15 occupied sites. On three grids separated by a third-turn that the horizontal map preserves, all 2,500 ways of reusing the displayed pattern by translations and band swaps fail. Other 15-site patterns and independent changes of orientation on the three grids remain to be tested.
+Any two distinct translated fifth grids can simultaneously attain 15 occupied sites. On three grids separated by a third-turn that the horizontal map preserves, all 2,500 ways of reusing the displayed pattern by translations and band swaps fail. The follow-up tests all 15-site patterns and their independent orientations.
 
 ## Setting and benchmarks
 
@@ -134,7 +136,7 @@ $$
  |U|\le (9/32)(44/75)=33/200=0.165.
 $$
 
-That would rule out an improvement on the planar leading constant in the two chosen bands. It remains an open finite test. Here is a restricted exclusion. Use the 15-site pattern in `fifteen-columns.json` on each grid. Allow independent translations by $H$ and allow either band assignment on every grid. A common translation and a simultaneous band interchange normalize the first copy. Each other copy then has 25 shifts and two band choices, giving 2,500 ordered cases.
+The [complete test](ThreeGridCeiling.md) now proves this 44-site ceiling. The argument here gives the earlier restricted exclusion. Use the 15-site pattern in `fifteen-columns.json` on each grid. Allow independent translations by $H$ and allow either band assignment on every grid. A common translation and a simultaneous band interchange normalize the first copy. Each other copy then has 25 shifts and two band choices, giving 2,500 ordered cases.
 
 The four sample heights from the fifth-grid test suffice to exclude all 2,500. In each case they give 90 points in the product of the three-grid group with the translated vertical fifth grid. Delete any point with no distinct endpoints having it as a midpoint. At least **87 of the 90 points** remain in every case. A maximum of the potential on the remainder contradicts the midpoint inequality. The horizontal map is injective on this group because its restrictions to $H$ and to $\langle\delta\rangle$ are injective, with coprime image orders. The check uses exact modular arithmetic. It does not assume other candidate patterns have this orientation or these colours.
 
@@ -153,4 +155,4 @@ python3 verify_three_grids.py
 python3 verify_polygon.py tables
 ```
 
-The finite and geometric conclusions are computer-assisted mathematical results with replayable integer or rational checks. The remaining 75-site question is whether three potentially different maximizing patterns, with independently chosen orientations, can coexist.
+The finite and geometric conclusions are computer-assisted mathematical results with replayable integer or rational checks. The [full 75-site test and its verifier](ThreeGridCeiling.md) settle the question for arbitrary maximizing patterns and orientations.

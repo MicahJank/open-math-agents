@@ -175,7 +175,9 @@ std::vector<ColourRestriction> lineRestrictions(
 
 struct Enumeration {
     unsigned supports = 0, representatives = 0, lineFiltered = 0;
+    unsigned permittedAfterSixteenths = 0;
     std::vector<std::pair<Mask,Mask>> survivors;
+    std::vector<std::pair<Mask,Mask>> fifteenAfterSixteenths;
 };
 
 Enumeration enumerate(int target, const std::vector<Action>& group, const Midpoints& midpoint) {
@@ -218,11 +220,13 @@ Enumeration enumerate(int target, const std::vector<Action>& group, const Midpoi
                 if (!allowed) continue;
                 ++out.lineFiltered;
                 if (midpoint.hasCore(sites,colours,fifths) ||
-                    midpoint.hasCore(sites,colours,sixteenths) ||
-                    midpoint.hasCore(sites,colours,eightieths)) continue;
+                    midpoint.hasCore(sites,colours,sixteenths)) continue;
+                ++out.permittedAfterSixteenths;
                 Mask second = 0;
                 for (unsigned i = 0; i < sites.size(); ++i)
                     if ((colours >> i) & 1) second |= Mask{1} << sites[i];
+                if (target == 15) out.fifteenAfterSixteenths.emplace_back(occupied ^ second,second);
+                if (midpoint.hasCore(sites,colours,eightieths)) continue;
                 out.survivors.emplace_back(occupied ^ second,second);
             }
         }
@@ -264,6 +268,15 @@ int main(int argc,char** argv) {
                   << " line-filtered colourings, " << result.survivors.size()
                   << " surviving colourings of the orbit representatives.\n";
         if (argc == 2 && n != 16) saveSides(argv[1],n,result,group);
+        if (n == 16 && result.permittedAfterSixteenths != 0) return 1;
+        if (n == 15) {
+            if (result.fifteenAfterSixteenths.size() != 111) return 1;
+            if (argc == 2) {
+                std::ofstream list(std::filesystem::path(argv[1]) / "survivors15_at_16.txt");
+                for (auto [a,b] : result.fifteenAfterSixteenths) list << a << ' ' << b << '\n';
+                if (!list) throw std::runtime_error("writing sixteenth-grid candidates failed");
+            }
+        }
         const unsigned expected = n==16 ? 0 : (n==15 ? 33 : 3185);
         if (result.survivors.size() != expected) return 1;
     }
