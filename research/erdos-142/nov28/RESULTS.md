@@ -1,5 +1,9 @@
 # Erdős 142 research contributions, 28 November 2026
 
+## Staggered three-dimensional layers
+
+For the two equal height bands separated by 7/16 of a turn, the combined planar footprint area is at most 3/5. Reusing two independently transformed and trimmed copies of the signed polygon caps the volume below 0.162610. The planar leading-constant target is 0.167694339958. An exact potential on 15 horizontal fifth-grid sites shows why a finer vertical search on that grid cannot lower its occupancy ceiling. [Proof, witness and independent checks](staggered/StaggeredLayers.md)
+
 ## Progression-free sets at every positive size
 
 For every positive integer $n$, there are $n$ positive integers $x$ with $x^{195}\le n^{292}$ containing no nonconstant three-term arithmetic progression. The new 556,159-point set fits in 400,850,898 sites and closes all 32 exceptions in the preceding certificate. Lean 4.33.1 checks that finite construction and the all-size arithmetic. The exact integer verifier covers the full construction chain and infinite induction. [Proof and reproduction instructions](Uniform292.md) · [Complete package](Erdos142-uniform-292-195.zip) · [Coordinates](Witness292.json)
