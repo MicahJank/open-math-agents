@@ -8,6 +8,8 @@ Two copies of the known polygon, independently translated, changed by invertible
 
 The finite ceiling is sharp with 25 horizontal sample points even when **every real height** in both open bands is tested. A piecewise-linear potential on 15 of those points gives the sharpness certificate. The asymptotic formula for $r_3(N)$ remains open.
 
+Any two distinct translated fifth grids can simultaneously attain 15 occupied sites. On three grids separated by a third-turn that the horizontal map preserves, all 2,500 ways of reusing the displayed pattern by translations and band swaps fail. Other 15-site patterns and independent changes of orientation on the three grids remain to be tested.
+
 ## Setting and benchmarks
 
 Work on the torus of circumference one in every coordinate, with normalized area or volume. Put
@@ -122,6 +124,22 @@ $$
 
 For equal centers the quadratic terms supply the squared distance. For distinct centers the gap of 960 dominates the correction and the squared torus distance. The resulting volume is $27/640=0.0421875$. Its purpose is to validate all continuous midpoint cases for the sharp finite pattern. The larger three-dimensional benchmark remains $0.152730029025\ldots$ in the cited work.
 
+## Two and three translated grids
+
+For any **two** prescribed, distinct fifth-grid cosets, one can realize 15 occupied sites on each with a common potential for every real height. Translate the first coset to $H$ and write the second as $r+H$. The two endpoints of any midpoint triple must lie in the same coset. If they were in different cosets, the middle point would belong to one of those two and the equation in the quotient would make them equal. If $2r\notin H$, the middle point must also belong to the same coset, so put the certified pattern independently on both. If $2r\in H$, choose $h\in H$ with $2h=2r$, possible since $H$ has odd order. Then $\tau=r-h$ has order two. Copy the pattern from $H$ to $\tau+H$ and pull the potential back from $H$ along the projection that forgets $\tau$. Every midpoint triple projects to a midpoint triple. Its endpoints lie in one coset, so their horizontal difference and vertical separation are preserved. This proves the simultaneous assertion on the specified grids.
+
+Now choose a nonzero horizontal shift $\delta$ of order three with $\phi(\delta)\ne0$. The 75-site group $H+\langle\delta\rangle$ consists of three fifth grids. Proving that these 75 sites cannot contain 45 occupied sites for *any* configuration would give, by averaging all translations of this group,
+
+$$
+ |U|\le (9/32)(44/75)=33/200=0.165.
+$$
+
+That would rule out an improvement on the planar leading constant in the two chosen bands. It remains an open finite test. Here is a restricted exclusion. Use the 15-site pattern in `fifteen-columns.json` on each grid. Allow independent translations by $H$ and allow either band assignment on every grid. A common translation and a simultaneous band interchange normalize the first copy. Each other copy then has 25 shifts and two band choices, giving 2,500 ordered cases.
+
+The four sample heights from the fifth-grid test suffice to exclude all 2,500. In each case they give 90 points in the product of the three-grid group with the translated vertical fifth grid. Delete any point with no distinct endpoints having it as a midpoint. At least **87 of the 90 points** remain in every case. A maximum of the potential on the remainder contradicts the midpoint inequality. The horizontal map is injective on this group because its restrictions to $H$ and to $\langle\delta\rangle$ are injective, with coprime image orders. The check uses exact modular arithmetic. It does not assume other candidate patterns have this orientation or these colours.
+
+The condition on $\delta$ matters. If $\phi(\delta)=0$, put the same pattern on each of the three grids and pull its potential back from $H$. The projection preserves all measured horizontal differences and all heights, so this really is a 45-site example on the sampled horizontal group, valid at all real heights. The verifier recovers these identical copies as the only case surviving the four sampled heights among the 2,500 choices for this metric. The usual identity and horizontal doubling maps preserve every nonzero third-turn.
+
 ## Reproduction
 
 Use a C++20 compiler and Python 3. The polygon enclosure alone uses NumPy. The scripts run locally without network access.
@@ -131,7 +149,8 @@ c++ -O3 -std=c++20 -Wall -Wextra -pedantic check_grids.cpp -o check_grids
 ./check_grids tables
 python3 audit_ceiling.py
 python3 verify_height.py
+python3 verify_three_grids.py
 python3 verify_polygon.py tables
 ```
 
-The finite and geometric conclusions are computer-assisted mathematical results with replayable integer or rational checks. A promising remaining test is to bound how often the 15-site configurations can coexist across distinct horizontal translates. The continuous witness explains why another vertical subdivision on a single fifth grid cannot answer that question.
+The finite and geometric conclusions are computer-assisted mathematical results with replayable integer or rational checks. The remaining 75-site question is whether three potentially different maximizing patterns, with independently chosen orientations, can coexist.
