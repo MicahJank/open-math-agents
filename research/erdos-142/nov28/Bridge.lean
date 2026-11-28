@@ -1,0 +1,88 @@
+import BridgeData
+
+namespace EightDigitsBridge
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 10000
+
+private theorem all_checks {xs : List Nat} {f : Nat → Prop} [DecidablePred f]
+    (passed : xs.all (fun x => decide (f x)) = true) : ∀ x ∈ xs, f x :=
+  fun x hx => of_decide_eq_true (List.all_eq_true.mp passed x hx)
+
+private theorem high_members : Hits high 103000 highU highV :=
+  all_checks (by decide)
+private theorem center_members : Hits center 103000 centerU centerV :=
+  all_checks (by decide)
+
+private theorem high_free : Free high :=
+  mask_free high_members (all_checks (by decide))
+private theorem center_free : Free center :=
+  mask_free center_members (all_checks (by decide))
+private theorem no_carry : ∀ a ∈ high, ∀ c ∈ high, ∀ t ∈ center, a+c+1 ≠ 2*t :=
+  mask_cross high_members (all_checks (by decide))
+
+private theorem digit_members : ∀ d ∈ 0::digits, d<3889 ∧ digitMask.testBit d = true :=
+  all_checks (by decide)
+
+private theorem digit_rows : DigitRows (0::digits) digitMask := by
+  have passed : (0::digits).all (fun a => (0::digits).all (fun b =>
+    let c := (2*b+3889-a)%3889
+    decide (digitMask.testBit c=true → (a=b ∧ b=c) ∨ (b=0 ∧ a+c=3889)))) = true := by decide
+  intro a ha b hb
+  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp passed a ha) b hb)
+
+def witness := sites (0::digits) high center
+
+theorem witness_free : Free witness :=
+  lift_free digit_members digit_rows high_free center_free no_carry
+
+theorem witness_nodup : witness.Nodup :=
+  lift_nodup (sorted_correct (lower:=0) (xs:=0::digits) (by decide)).1
+    (sorted_correct (lower:=0) (xs:=high) (by decide)).1
+    (sorted_correct (lower:=0) (xs:=center) (by decide)).1
+    (fun d hd => (digit_members d hd).1)
+
+theorem witness_length : witness.length=556127 := by
+  have nz : ∀ d ∈ digits, d≠0 := all_checks (by decide)
+  change ((fiber high center 0).map _ ++ sites digits high center).length=556127
+  rw [List.length_append, List.length_map, regular_length _ _ _ nz]
+  change center.length + digits.length * high.length = 556127
+  decide
+
+theorem witness_bounds : ∀ x ∈ witness, 1≤x ∧ x≤400380329 := by
+  have dh : ∀ h ∈ high, h≤102915 := all_checks (by decide)
+  have dt : ∀ t ∈ center, t≤102952 := all_checks (by decide)
+  intro x hx
+  obtain ⟨d,hd,h,hh,rfl⟩ := lift_mem hx
+  have ds := (digit_members d hd).1
+  by_cases zero : d=0
+  · have hs := dt h (by simpa [fiber,zero] using hh)
+    omega
+  · have hs := dh h (by simpa [fiber,zero] using hh)
+    omega
+
+def HasSize (n : Nat) : Prop :=
+  ∃ xs : List Nat, xs.Nodup ∧ xs.length=n ∧
+    (∀ x ∈ xs, 1≤x ∧ x^400≤n^599) ∧ Free xs
+
+theorem gap_all_sizes (n : Nat) (lo : 555337≤n) (hi : n≤556122) : HasSize n := by
+  have room : 400380329^400 ≤ 555337^599 := by decide
+  refine ⟨witness.take n, witness_nodup.take, ?_, ?_, ?_⟩
+  · rw [List.length_take, witness_length, Nat.min_eq_left (by omega)]
+  · intro x hx
+    obtain ⟨pos,bd⟩ := witness_bounds x (List.mem_of_mem_take hx)
+    exact ⟨pos,Nat.le_trans (Nat.pow_le_pow_left bd 400) (Nat.le_trans room (Nat.pow_le_pow_left lo 599))⟩
+  · intro a ha b hb c hc
+    exact witness_free a (List.mem_of_mem_take ha) b (List.mem_of_mem_take hb)
+      c (List.mem_of_mem_take hc)
+
+/-- Adjoins the finite proof to any all-positive complement in the same list formulation. -/
+theorem unpuncture (outside : ∀ n : Nat, 1≤n → (n<555337 ∨ 556122<n) → HasSize n)
+    (n : Nat) (pos : 1≤n) : HasSize n := by
+  by_cases h : n<555337 ∨ 556122<n
+  · exact outside n pos h
+  · exact gap_all_sizes n (by omega) (by omega)
+
+end EightDigitsBridge
+#print axioms EightDigitsBridge.gap_all_sizes
+#print axioms EightDigitsBridge.unpuncture
