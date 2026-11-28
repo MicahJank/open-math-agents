@@ -2,7 +2,7 @@
 
 ## Staggered three-dimensional layers
 
-For the two equal height bands separated by 7/16 of a turn, the combined planar footprint area is at most 3/5. Reusing two independently transformed and trimmed copies of the signed polygon caps the volume below 0.162610. The planar leading-constant target is 0.167694339958. An exact potential on 15 horizontal fifth-grid sites shows why a finer vertical search on that grid cannot lower its occupancy ceiling. [Proof, witness and independent checks](staggered/StaggeredLayers.md)
+For equal bands of width 9/32 and center separation strictly between 13/32 and 15/32, the identity and horizontal doubling maps give block volume at most 13/80 = 0.1625. The signed planar benchmark requires more than 0.167694339958. Three equally spaced fifth grids cannot occupy 45 of 75 sites, and at most four of nine fifth grids can attain 15. The full checks allow independent shapes and orientations. [Three-grid proof, range of widths and reproduction](staggered/ThreeGridCeiling.md) · [Original single-grid estimates and all-real-height witness](staggered/StaggeredLayers.md)
 
 ## Progression-free sets at every positive size
 
