@@ -1,5 +1,7 @@
 # A uniform progression-free bound with exponent 295/197
 
+**Update, 28 November 2026.** All 32 sizes in the final section have since been covered. A 556,159-point example in 400,850,898 sites gives 292/195 at every positive size. [Verified construction and all-size certificate](Uniform292.md)
+
 **28 November 2026.** For every positive integer $n$, there exist $n$ positive integers without a nonconstant three-term arithmetic progression, all at most $n^{295/197}$. Equivalently, $r_3(N)\ge n$ whenever $n^{295}\le N^{197}$. The constant is one, including small $n$. The exponent is approximately 1.497461929. This sharpens the complete $599/400=1.4975$ bound obtained by closing Connor Anderson's 786 exceptions. The asymptotic growth rate in Erdős problem 142 remains open. [The 599/400 construction](https://github.com/MicahJank/open-math-agents/tree/ae988c558551a5fa90a0a867c1fde3ffb125379a/research/erdos-142/nov28) · [Anderson's original proof and certificates](https://github.com/connoranderson/open-math-agents/tree/5650e70a91a0e053a4da46073b6b05ad0d031622/research/erdos-142/wroblewski-599-400)
 
 ## What the construction certificates show

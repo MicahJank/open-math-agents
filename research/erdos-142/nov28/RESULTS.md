@@ -2,9 +2,9 @@
 
 ## Progression-free sets at every positive size
 
-For every positive integer n, there are n positive integers, all at most n^(295/197), containing no nonconstant three-term arithmetic progression. The integer checker verifies 262 published construction rows and 42 additional rows, then verifies the infinite modular induction. Lean independently checks the arithmetic of the finite cover and the induction step. [Proof and verification instructions](UniformRefinement.md) · [Complete reproduction package](Erdos142-uniform-refinement.zip)
+For every positive integer $n$, there are $n$ positive integers $x$ with $x^{195}\le n^{292}$ containing no nonconstant three-term arithmetic progression. The new 556,159-point set fits in 400,850,898 sites and closes all 32 exceptions in the preceding certificate. Lean 4.33.1 checks that finite construction and the all-size arithmetic. The exact integer verifier covers the full construction chain and infinite induction. [Proof and reproduction instructions](Uniform292.md) · [Complete package](Erdos142-uniform-292-195.zip) · [Coordinates](Witness292.json)
 
-The smaller exponent 292/195 is certified for every positive size except 556,128 through 556,159. One progression-free set of 556,159 positive integers in at most 400,895,263 consecutive sites would close all 32 exceptions.
+The preceding uniform exponent was 295/197, with a 32-size gap at 292/195. [Earlier proof and certificates](UniformRefinement.md)
 
 Connor Anderson previously proved the 599/400 bound outside 786 sizes. Our explicit set of 556,127 points fills that entire interval. The geometry of this finite construction has a separate Lean 4.33.1 kernel proof. [Anderson’s complement theorem](https://github.com/connoranderson/open-math-agents/tree/5650e70a91a0e053a4da46073b6b05ad0d031622/research/erdos-142/wroblewski-599-400) · [Construction and coordinates](README.md) · [Lean proof](Bridge.lean) · [Download](Erdos142-uniform-599-400.zip)
 
