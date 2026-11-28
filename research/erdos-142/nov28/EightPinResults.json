@@ -1,0 +1,132 @@
+[
+  {
+    "case": "cap",
+    "odd": 28,
+    "even": 4,
+    "nodes": 9587951,
+    "trace_sha256": "2df454b16d071300064598d1ed7a56eec9dec8ab5df7289d8671eacd80f1e3db",
+    "reference_reflected": false,
+    "reference_output": "UNSAT 28 4 high_nodes 50727301 low_nodes 0 full_odd_sets 0",
+    "replay": "VERIFIED 9587951"
+  },
+  {
+    "case": "cap",
+    "odd": 4,
+    "even": 28,
+    "nodes": 5373346,
+    "trace_sha256": "087d59531b60a0033331b0a7ce7524c4f8f1036299789f8effa69b3c10f08051",
+    "reference_reflected": true,
+    "reference_output": "UNSAT 28 4 high_nodes 18018588 low_nodes 0 full_odd_sets 0",
+    "replay": "VERIFIED 5373346"
+  },
+  {
+    "case": "core",
+    "odd": 17,
+    "even": 27,
+    "nodes": 13541172,
+    "trace_sha256": "613c1233ada7a11ebc0cf3152e166e33ae73e257a4611afcecea870094b3f482",
+    "reference_reflected": true,
+    "reference_output": "UNSAT 27 17 high_nodes 40131285 low_nodes 0 full_odd_sets 0",
+    "replay": "VERIFIED 13541172"
+  },
+  {
+    "case": "core",
+    "odd": 18,
+    "even": 26,
+    "nodes": 36417125,
+    "trace_sha256": "7bc8ca3d7b43d18dc7c4afa1a9a3ca03f533e937ecd60fa5e68c1f28f826c22c",
+    "reference_reflected": true,
+    "reference_output": "UNSAT 26 18 high_nodes 96359233 low_nodes 2 full_odd_sets 2",
+    "replay": "VERIFIED 36417125"
+  },
+  {
+    "case": "core",
+    "odd": 19,
+    "even": 25,
+    "nodes": 103902800,
+    "trace_sha256": "cf026748c9ebc345ffa1d08ff68d0f0583cab5cb8dab25169c9942f44ac475e7",
+    "reference_reflected": true,
+    "reference_output": "UNSAT 25 19 high_nodes 253101633 low_nodes 2096 full_odd_sets 2096",
+    "replay": "VERIFIED 103902800"
+  },
+  {
+    "case": "core",
+    "odd": 20,
+    "even": 24,
+    "nodes": 330539926,
+    "trace_sha256": "26c0d9c77779d726620b341ec8028ca2d5df365feb1259291ccf1022842dfd4a",
+    "reference_reflected": true,
+    "reference_output": "UNSAT 24 20 high_nodes 747674456 low_nodes 385501 full_odd_sets 385470",
+    "replay": "VERIFIED 330539926"
+  },
+  {
+    "case": "core",
+    "odd": 21,
+    "even": 23,
+    "nodes": 1156892887,
+    "trace_sha256": "1fd3b2cbbbc39e6532555af2f0d805f246a1dbb803b722af921710893f421b0d",
+    "reference_reflected": true,
+    "reference_output": "UNSAT 23 21 high_nodes 2615013629 low_nodes 26216970 full_odd_sets 26210685",
+    "replay": "VERIFIED 1156892887"
+  },
+  {
+    "case": "core",
+    "odd": 22,
+    "even": 22,
+    "nodes": 4230810867,
+    "trace_sha256": "780811d1624c4b2e8063b395f5e426920dc87adf393c92fc348c2804de7c3e17",
+    "reference_reflected": false,
+    "reference_output": "UNSAT 22 22 high_nodes 12043194479 low_nodes 1068545633 full_odd_sets 1068402542",
+    "replay": "VERIFIED 4230810867"
+  },
+  {
+    "case": "core",
+    "odd": 23,
+    "even": 21,
+    "nodes": 1366040551,
+    "trace_sha256": "05570e759516085b975f77dd66f2ecb9f202c48bc7253902f84abde7775c629f",
+    "reference_reflected": false,
+    "reference_output": "UNSAT 23 21 high_nodes 3217751399 low_nodes 32947873 full_odd_sets 32946248",
+    "replay": "VERIFIED 1366040551"
+  },
+  {
+    "case": "core",
+    "odd": 24,
+    "even": 20,
+    "nodes": 418650051,
+    "trace_sha256": "23096a138ffa2e9f82e7e1cc9ad38cc813afa79cc8af10ea0e3f344a73ecbed2",
+    "reference_reflected": false,
+    "reference_output": "UNSAT 24 20 high_nodes 1116027959 low_nodes 249558 full_odd_sets 249552",
+    "replay": "VERIFIED 418650051"
+  },
+  {
+    "case": "core",
+    "odd": 25,
+    "even": 19,
+    "nodes": 144035120,
+    "trace_sha256": "e817ef50838594c7af94c134d6f2129391548973cccce5203805ea66c1dc6313",
+    "reference_reflected": false,
+    "reference_output": "UNSAT 25 19 high_nodes 456175822 low_nodes 472 full_odd_sets 472",
+    "replay": "VERIFIED 144035120"
+  },
+  {
+    "case": "core",
+    "odd": 26,
+    "even": 18,
+    "nodes": 54553203,
+    "trace_sha256": "83465681097135ddf8fb53b74f30250879dc30320d52361193939921969c5d7d",
+    "reference_reflected": false,
+    "reference_output": "UNSAT 26 18 high_nodes 205931015 low_nodes 3 full_odd_sets 3",
+    "replay": "VERIFIED 54553203"
+  },
+  {
+    "case": "core",
+    "odd": 27,
+    "even": 17,
+    "nodes": 22410696,
+    "trace_sha256": "dbb3efb75a676217dda2a3c2388510c2c785a20eadb8c058dd401dca2c95bbf1",
+    "reference_reflected": false,
+    "reference_output": "UNSAT 27 17 high_nodes 100139777 low_nodes 0 full_odd_sets 0",
+    "replay": "VERIFIED 22410696"
+  }
+]
